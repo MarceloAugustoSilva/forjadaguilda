@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Equipamentos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Forja da Guilda: Registrar Item</h1>
+        <p>Registre aqui os tesouros encontrados em suas aventuras.</p>
+
+        <form id="itemForm" novalidate>
+            
+            <div class="form-group">
+                <label for="itemName">Nome da Arma (Ex: Espada do Trovão)</label>
+                <input type="text" id="itemName" required>
+                <span class="error-message" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="itemRarity">Raridade</label>
+                <select id="itemRarity">
+                    <option value="Comum">Comum (Verde)</option>
+                    <option value="Rara">Rara (Azul)</option>
+                    <option value="Épica">Épica (Roxo)</option>
+                    <option value="Lendária">Lendária (Laranja)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="itemPower">Poder de Ataque</label>
+                <input type="number" id="itemPower" required>
+                <span class="error-message" id="powerError"></span>
+            </div>
+
+            <button type="submit" class="magic-button">Forjar na Guilda</button>
+        </form>
+    </div>
+
+    <span class="success-message" id="successMessage"></span>
+    <script src="script.js"></script>
+</body>
+</html>

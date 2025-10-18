@@ -1,0 +1,186 @@
+/* Estilos básicos e tema */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a2e; /* Fundo escuro (noite/masmorra) */
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background-color: #2a2a4e; /* Cor de pergaminho escuro */
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #c48eff;
+    box-shadow: 0 0 20px rgba(196, 142, 255, 0.3);
+}
+
+h1 {
+    color: #c48eff; /* Roxo mágico */
+    text-align: center;
+    margin-top: 0;
+}
+
+p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #b0b0b0;
+}
+
+/* Estilos do Formulário */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #e0e0e0;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box; /* Garante que o padding não quebre o layout */
+    border: 1px solid #5a5a8a;
+    border-radius: 5px;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    font-size: 1em;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #c48eff;
+    box-shadow: 0 0 10px rgba(196, 142, 255, 0.5);
+}
+
+/* 2. Botão com Efeito CSS */
+.magic-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #8e44ad; /* Roxo épico */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Transição suave para o hover */
+}
+
+.magic-button:hover {
+    background-color: #c48eff; /* Cor mais clara no hover */
+    /* Efeito de brilho mágico (glow) */
+    transform: scale(1.02); /* Leve aumento */
+    box-shadow: 0 0 15px #c48eff, 0 0 25px #c48eff;
+}
+
+/* Estilo das Mensagens de Erro (Desafio) */
+.error-message {
+    color: #ff6b6b; /* Vermelho para erro */
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: block; /* Garante que o espaço seja ocupado */
+    min-height: 1.2em; /* Evita que o layout "pule" */
+}
+/* ... (todos os seus estilos anteriores) ... */
+
+/* Estilo para a mensagem de sucesso (substituta do alert) */
+.success-message {
+    color: #2ecc71; /* Um verde "sucesso" brilhante */
+    font-size: 1em;
+    margin-bottom: 15px;
+    display: block;
+    text-align: center;
+    min-height: 1.2em; /* Evita que o layout "pule" */
+    font-weight: bold;
+}
+
+/* --- ANIMAÇÕES DE BRILHO DA RARIDADE --- */
+
+/* Keyframes (quadros-chave) para o pulso do brilho */
+/* O brilho será mais forte em 50% da animação e voltará ao normal */
+
+@keyframes glow-comum {
+    50% { box-shadow: 0 0 25px #39ff27; }
+}
+
+@keyframes glow-rara {
+    50% { box-shadow: 0 0 35px #5cb8ff; } /* Azul brilhante */
+}
+
+@keyframes glow-epica {
+    /* Épico ganha um brilho interno (inset) para mais poder */
+    50% { box-shadow: 0 0 40px #c48eff, 0 0 15px #c48eff inset; }
+}
+
+@keyframes glow-lendaria {
+    /* Lendário ganha um brilho dourado e interno muito forte */
+    50% { box-shadow: 0 0 50px #ffc800, 0 0 20px #ffc800 inset; }
+}
+
+/* Classes que o JavaScript vai adicionar e remover */
+/* A animação dura 1.5 segundos e roda uma vez */
+
+.container.glow-comum {
+    animation: glow-comum 1.5s ease-out;
+}
+
+.container.glow-rara {
+    animation: glow-rara 1.5s ease-out;
+}
+
+.container.glow-epica {
+    animation: glow-epica 1.5s ease-out;
+}
+
+.container.glow-lendaria {
+    animation: glow-lendaria 1.5s ease-out;
+}
+/* ... (Seus estilos anteriores, incluindo as animações de brilho) ... */
+
+/* --- EFEITO DE FAÍSCAS --- */
+/* A faísca individual */
+.spark {
+    position: fixed; /* Fixa na tela para que possa "subir" de qualquer lugar */
+    bottom: 0;      /* Começa na parte inferior da tela */
+    left: 50%;      /* Posição inicial centralizada horizontalmente (ajustaremos via JS) */
+    width: 4px;     /* Tamanho da faísca */
+    height: 4px;
+    border-radius: 50%; /* Faz a faísca ser um ponto circular */
+    opacity: 0;     /* Escondida inicialmente */
+    pointer-events: none; /* Ignora eventos do mouse para não atrapalhar clicks */
+    z-index: 9999;  /* Garante que a faísca esteja acima de tudo */
+}
+
+/* Animação para a faísca subir e desaparecer */
+@keyframes spark-rise {
+    0% {
+        transform: translate(-50%, 0) scale(1); /* Começa embaixo, meio da tela, tamanho normal */
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1; /* Brilha mais no meio do caminho */
+        transform: translate(-50%, -50vh) scale(1.2); /* Sobe e cresce um pouco */
+    }
+    100% {
+        transform: translate(-50%, -100vh) scale(0); /* Some no topo e diminui */
+        opacity: 0;
+    }
+}
+
+/* Cores das faíscas por raridade (para o JavaScript adicionar) */
+.spark.comum { background-color: #e0e0e0; } /* Branco */
+.spark.rara { background-color: #5cb8ff; } /* Azul */
+.spark.epica { background-color: #c48eff; } /* Roxo */
+.spark.lendaria { background-color: #ffc800; } /* Dourado */
